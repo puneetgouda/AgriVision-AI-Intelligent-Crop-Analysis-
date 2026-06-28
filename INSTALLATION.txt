@@ -1,0 +1,176 @@
+============================================================
+  AGRIVISION AI - INSTALLATION & DEPENDENCIES GUIDE
+============================================================
+
+This file explains everything you need to download and install
+to run the AgriVision AI Crop Intelligence Platform.
+
+------------------------------------------------------------
+1. SYSTEM REQUIREMENTS
+------------------------------------------------------------
+
+  - Operating System: Windows, macOS, or Linux
+  - Node.js: Version 18.0 or higher
+  - npm: Version 9.0 or higher (comes with Node.js)
+  - Browser: Chrome, Firefox, Edge, or Safari (latest version)
+  - RAM: Minimum 4GB (8GB recommended)
+  - Disk Space: ~500MB for dependencies
+
+------------------------------------------------------------
+2. INSTALL NODE.js
+------------------------------------------------------------
+
+  Option A - Official Website:
+    1. Go to https://nodejs.org/
+    2. Download the LTS (Long Term Support) version
+    3. Run the installer and follow the prompts
+    4. Restart your terminal
+
+  Option B - Using a Package Manager:
+
+    macOS (Homebrew):
+      brew install node
+
+    Ubuntu/Debian:
+      curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+      sudo apt-get install -y nodejs
+
+    Windows (Chocolatey):
+      choco install nodejs-lts
+
+  Verify installation:
+    node --version    (should show v18.x or higher)
+    npm --version     (should show 9.x or higher)
+
+------------------------------------------------------------
+3. PROJECT DEPENDENCIES (npm packages)
+------------------------------------------------------------
+
+All dependencies are listed in package.json. Running
+"npm install" will download them automatically.
+
+  PRODUCTION DEPENDENCIES:
+  ------------------------
+  Package                     Version    Purpose
+  --------------------------  ---------  --------------------------
+  react                      ^18.3.1    UI framework
+  react-dom                  ^18.3.1    React DOM renderer
+  @supabase/supabase-js      ^2.57.4    Supabase database + auth client
+  lucide-react               ^0.344.0   SVG icon library
+  leaflet                    ^1.9.4     Interactive maps (GIS satellite view)
+
+  DEVELOPMENT DEPENDENCIES:
+  ------------------------
+  Package                     Version    Purpose
+  --------------------------  ---------  --------------------------
+  vite                       ^5.4.2     Build tool & dev server
+  @vitejs/plugin-react       ^4.3.1     Vite React plugin
+  typescript                 ^5.5.3     Type checking
+  tailwindcss                ^3.4.1     CSS framework
+  postcss                    ^8.4.35    CSS processor
+  autoprefixer               ^10.4.18   CSS vendor prefixes
+  eslint                     ^9.9.1     Code linter
+  @eslint/js                 ^9.9.1     ESLint JS config
+  typescript-eslint          ^8.3.0     ESLint TypeScript plugin
+  eslint-plugin-react-hooks  ^5.1.0-rc  ESLint React hooks rules
+  eslint-plugin-react-refresh ^0.4.11   ESLint React refresh rules
+  globals                    ^15.9.0    Global variables for ESLint
+  @types/react              ^18.3.5     React TypeScript types
+  @types/react-dom          ^18.3.0     React DOM TypeScript types
+  @types/leaflet            ^1.9.12     Leaflet TypeScript types
+
+------------------------------------------------------------
+4. INSTALLATION STEPS
+------------------------------------------------------------
+
+  Step 1: Extract/clone the project to a folder
+
+  Step 2: Open a terminal in the project root folder
+
+  Step 3: Install all dependencies:
+    npm install
+
+  Step 4: Start the development server:
+    npm run dev
+
+  Step 5: Open your browser to the URL shown in the terminal
+          (typically http://localhost:5173)
+
+------------------------------------------------------------
+5. ENVIRONMENT VARIABLES
+------------------------------------------------------------
+
+  The project requires Supabase environment variables.
+  These are pre-configured in the .env file:
+
+  VITE_SUPABASE_URL        = Your Supabase project URL
+  VITE_SUPABASE_ANON_KEY   = Your Supabase anonymous key
+
+  If you want to use your own Supabase project:
+    1. Create a free account at https://supabase.com
+    2. Create a new project
+    3. Go to Settings > API
+    4. Copy the Project URL and anon public key
+    5. Paste them into the .env file
+    6. Run the database migration (see docs/ARCHITECTURE.md)
+
+------------------------------------------------------------
+6. BUILD FOR PRODUCTION
+------------------------------------------------------------
+
+  To create an optimized build:
+    npm run build
+
+  Output folder: dist/
+
+  To preview the production build:
+    npm run preview
+
+------------------------------------------------------------
+7. OPTIONAL: CODE EDITOR
+------------------------------------------------------------
+
+  Recommended: Visual Studio Code (VS Code)
+    Download: https://code.visualstudio.com/
+
+  Recommended VS Code Extensions:
+    - ESLint (Microsoft)
+    - Tailwind CSS IntelliSense (Tailwind Labs)
+    - TypeScript Vue Plugin (Volar) - optional
+
+------------------------------------------------------------
+8. TROUBLESHOOTING
+------------------------------------------------------------
+
+  Problem: "npm install" fails
+  Solution: Delete node_modules and package-lock.json, then:
+            npm install
+
+  Problem: "Cannot find module" error
+  Solution: Run npm install to install missing packages
+
+  Problem: Port 5173 already in use
+  Solution: Vite auto-selects the next available port.
+            Check terminal output for the correct URL.
+
+  Problem: Blank page / database connection error
+  Solution: Verify .env file has correct Supabase credentials.
+            Restart the dev server.
+
+  Problem: TypeScript errors during build
+  Solution: Run "npm run typecheck" to see errors, fix them,
+            then rebuild.
+
+------------------------------------------------------------
+9. NEED HELP?
+------------------------------------------------------------
+
+  Refer to:
+    - README.md            - Project overview
+    - docs/HOW_TO_RUN.md   - Detailed run instructions
+    - docs/ARCHITECTURE.md - System design
+    - docs/PROJECT_FLOW.md - User & data flow
+
+============================================================
+  End of Installation Guide
+============================================================
